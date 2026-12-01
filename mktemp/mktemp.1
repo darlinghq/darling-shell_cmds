@@ -9,7 +9,7 @@
 .\" 2. Redistributions in binary form must reproduce the above copyright
 .\"    notice, this list of conditions and the following disclaimer in the
 .\"    documentation and/or other materials provided with the distribution.
-.\" 4. Neither the name of the University nor the names of its contributors
+.\" 3. Neither the name of the University nor the names of its contributors
 .\"    may be used to endorse or promote products derived from this software
 .\"    without specific prior written permission.
 .\"
@@ -28,7 +28,7 @@
 .\" From: $OpenBSD: mktemp.1,v 1.8 1998/03/19 06:13:37 millert Exp $
 .\" $FreeBSD$
 .\"
-.Dd December 30, 2005
+.Dd August 4, 2022
 .Dt MKTEMP 1
 .Os
 .Sh NAME
@@ -37,12 +37,14 @@
 .Sh SYNOPSIS
 .Nm
 .Op Fl d
+.Op Fl p Ar tmpdir
 .Op Fl q
 .Op Fl t Ar prefix
 .Op Fl u
 .Ar template ...
 .Nm
 .Op Fl d
+.Op Fl p Ar tmpdir
 .Op Fl q
 .Op Fl u
 .Fl t Ar prefix
@@ -99,8 +101,12 @@ configuration variable if available.
 Fallback locations if
 .Dv _CS_DARWIN_USER_TEMP_DIR
 is not available are
-.Ev TMPDIR
-and
+.Ev TMPDIR ,
+the
+.Fl p
+option's
+.Ar tmpdir
+ if set, and
 .Pa /tmp .
 Care should
 be taken to ensure that it is appropriate to use an environment variable
@@ -139,9 +145,26 @@ be used instead.
 .Sh OPTIONS
 The available options are as follows:
 .Bl -tag -width indent
-.It Fl d
+.It Fl d , Fl -directory
 Make a directory instead of a file.
-.It Fl q
+.It Fl p Ar tmpdir , Fl -tmpdir Ns Oo = Ns Ar tmpdir Oc
+Use
+.Ar tmpdir
+for the
+.Fl t
+flag if the
+.Ev TMPDIR
+environment variable is not set.
+Additionally, any provided
+.Ar template
+arguments will be interpreted relative to the path specified as
+.Ar tmpdir .
+If
+.Ar tmpdir
+is either empty or omitted, then the
+.Ev TMPDIR
+environment variable will be used.
+.It Fl q , Fl -quiet
 Fail silently if an error occurs.
 This is useful if
 a script does not want error output to go to standard error.
@@ -151,7 +174,7 @@ Generate a template (using the supplied
 and
 .Ev TMPDIR
 if set) to create a filename template.
-.It Fl u
+.It Fl u , Fl -dry-run
 Operate in
 .Dq unsafe
 mode.
@@ -196,10 +219,10 @@ if [ $? -ne 0 ]; then
 fi
 .Ed
 .Sh SEE ALSO
+.Xr confstr 3 ,
 .Xr mkdtemp 3 ,
 .Xr mkstemp 3 ,
 .Xr mktemp 3 ,
-.Xr confstr 3 ,
 .Xr environ 7
 .Sh HISTORY
 A
