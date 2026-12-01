@@ -26,7 +26,7 @@ set(BINARY_PACKAGING_MODE ON)
 
 add_darling_executable(basename basename/basename.c)
 add_darling_executable(chroot chroot/chroot.c)
-add_darling_executable(date date/date.c date/netdate.c date/vary.c)
+add_darling_executable(date date/date.c date/vary.c)
 add_darling_executable(dirname dirname/dirname.c)
 add_darling_executable(echo echo/echo.c)
 add_darling_executable(pwd pwd/pwd.c)
@@ -58,12 +58,12 @@ add_darling_executable(test-bin test/test.c)
 # name and rename the file during installation instead.
 add_darling_executable(time time/time.c)
 add_darling_executable(uname uname/uname.c)
-add_darling_executable(users users/users.c)
+add_darling_executable(users users/users.cc)
 add_darling_executable(what what/what.c)
 add_darling_executable(whereis whereis/whereis.c)
 add_darling_executable(which which/which.c)
 
-add_darling_executable(who who/who.c who/utmpentry.c)
+add_darling_executable(who who/who.c)
 target_compile_definitions(who PRIVATE
 	_UTMPX_COMPAT
 	SUPPORT_UTMPX
