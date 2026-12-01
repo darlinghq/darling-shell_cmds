@@ -1,4 +1,6 @@
-/*
+/*-
+ * SPDX-License-Identifier: BSD-3-Clause
+ *
  * Copyright (c) 2002, 2005 Networks Associates Technologies, Inc.
  * All rights reserved.
  *
@@ -40,11 +42,7 @@
  * 2. Redistributions in binary form must reproduce the above copyright
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
- * 3. All advertising materials mentioning features or use of this software
- *    must display the following acknowledgement:
- *	This product includes software developed by the University of
- *	California, Berkeley and its contributors.
- * 4. Neither the name of the University nor the names of its contributors
+ * 3. Neither the name of the University nor the names of its contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
  *
@@ -74,7 +72,7 @@ static char sccsid[] = "@(#)su.c	8.3 (Berkeley) 4/2/94";
 #endif
 
 #include <sys/cdefs.h>
-__FBSDID("$FreeBSD: src/usr.bin/su/su.c,v 1.91 2009/12/13 03:14:06 delphij Exp $");
+__FBSDID("$FreeBSD$");
 
 #include <sys/param.h>
 #include <sys/time.h>
@@ -107,6 +105,41 @@ __FBSDID("$FreeBSD: src/usr.bin/su/su.c,v 1.91 2009/12/13 03:14:06 delphij Exp $
 
 #ifdef __APPLE__
 #include <bsm/audit_session.h>
+#include <rootless.h>
+#import <SoftLinking/SoftLinking.h>
+SOFT_LINK_DYLIB(libEndpointSecuritySystem)
+SOFT_LINK_FUNCTION(
+	libEndpointSecuritySystem,
+	ess_notify_su,
+	soft_ess_notify_su,
+	void,
+	(
+		bool success,
+		char const * _Nullable failure_message,
+		const uid_t from_uid,
+		char const * _Nonnull from_username,
+		const uid_t * _Nullable to_uid,
+		char const * _Nullable to_username,
+		char const * _Nullable shell,
+		size_t argc,
+		char const * _Nullable const * _Nonnull argv,
+		size_t env_count,
+		char const * _Nullable const * _Nonnull env
+	),
+	(
+		success,
+		failure_message,
+		from_uid,
+		from_username,
+		to_uid,
+		to_username,
+		shell,
+		argc,
+		argv,
+		env_count,
+		env
+	)
+);
 #endif /* __APPLE__ */
 
 #define PAM_END() do {							\
@@ -159,7 +192,7 @@ int
 main(int argc, char *argv[])
 {
 	static char	*cleanenv;
-	struct passwd	*pwd;
+	struct passwd	*pwd = NULL;
 	struct pam_conv	conv = { openpam_ttyconv, NULL };
 	enum tristate	iscsh;
 #ifndef __APPLE__
@@ -186,12 +219,13 @@ main(int argc, char *argv[])
 	au_id_t		 auid;
 #endif
 #ifdef __APPLE__
+	au_id_t		 auid;
 	/* 4043304 */
 	const char	*avshell;
 	char		avshellbuf[MAXPATHLEN];
 #endif /* __APPLE__ */
 
-	shell = class = cleanenv = NULL;
+	p = shell = class = cleanenv = NULL;
 	asme = asthem = fastlogin = statusp = 0;
 	user = "root";
 	iscsh = UNSET;
@@ -243,13 +277,30 @@ main(int argc, char *argv[])
 	if (geteuid() != 0)
 		errx(1, "not running setuid");
 
-#ifdef USE_BSM_AUDIT
+#if defined(USE_BSM_AUDIT) || defined(__APPLE__)
 	if (getauid(&auid) < 0 && errno != ENOSYS) {
 		syslog(LOG_AUTH | LOG_ERR, "getauid: %s", strerror(errno));
 		errx(1, "Permission denied");
 	}
 #endif
 	if (strlen(user) > MAXLOGNAME - 1) {
+#ifdef __APPLE__
+		if (islibEndpointSecuritySystemess_notify_suAvailable()) {
+			soft_ess_notify_su(
+				false,               // bool success
+				"username too long", // char const * _Nullable failure_message
+				getuid(),            // const uid_t from_uid
+				getlogin(),          // char const * _Nonnull from_username
+				NULL,                // const uid_t * _Nullable to_uid
+				NULL,                // char const * _Nullable to_username
+				NULL,                // char const * _Nullable shell
+				0,                   // size_t argc
+				NULL,                // char const * _Nullable const * _Nonnull argv
+				0,                   // size_t env_count
+				NULL                 // char const * _Nullable const * _Nonnull env
+			);
+		}
+#endif
 #ifdef USE_BSM_AUDIT
 		if (audit_submit(AUE_su, auid,
 		    EPERM, 1, "username too long: '%s'", user))
@@ -280,10 +331,30 @@ main(int argc, char *argv[])
 	/* get current login name, real uid and shell */
 	ruid = getuid();
 	username = getlogin();
-	pwd = getpwnam(username);
-	if (username == NULL || pwd == NULL || pwd->pw_uid != ruid)
+	if (username != NULL)
+		pwd = getpwnam(username);
+	if (pwd == NULL || pwd->pw_uid != ruid)
 		pwd = getpwuid(ruid);
 	if (pwd == NULL) {
+#ifdef __APPLE__
+	if (islibEndpointSecuritySystemess_notify_suAvailable()) {
+		int new_argc = -1;
+		while(np.a[++new_argc]){}
+		soft_ess_notify_su(
+			false,                                  // bool success
+			"unable to determine invoking subject", // char const * _Nullable failure_message
+			ruid,                                   // const uid_t from_uid
+			username,                               // char const * _Nonnull from_username
+			NULL,                                   // const uid_t * _Nullable to_uid
+			user,                                   // char const * _Nullable to_username
+			NULL,                                   // char const * _Nullable shell
+			new_argc,                               // size_t argc
+			np.a,                                   // char const * _Nullable const * _Nonnull argv
+			0,                                      // size_t env_count
+			NULL                                    // char const * _Nullable const * _Nonnull env
+		);
+	}
+#endif
 #ifdef USE_BSM_AUDIT
 		if (audit_submit(AUE_su, auid, EPERM, 1,
 		    "unable to determine invoking subject: '%s'", username))
@@ -299,9 +370,9 @@ main(int argc, char *argv[])
 	if (asme) {
 		if (pwd->pw_shell != NULL && *pwd->pw_shell != '\0') {
 			/* must copy - pwd memory is recycled */
-			shell = strncpy(shellbuf, pwd->pw_shell,
+			strlcpy(shellbuf, pwd->pw_shell,
 			    sizeof(shellbuf));
-			shellbuf[sizeof(shellbuf) - 1] = '\0';
+			shell = shellbuf;
 		}
 		else {
 			shell = _PATH_BSHELL;
@@ -325,6 +396,25 @@ main(int argc, char *argv[])
 
 	retcode = pam_authenticate(pamh, 0);
 	if (retcode != PAM_SUCCESS) {
+#ifdef __APPLE__
+		if (islibEndpointSecuritySystemess_notify_suAvailable()) {
+			int new_argc = -1;
+			while(np.a[++new_argc]){}
+			soft_ess_notify_su(
+				false,                                      // bool success
+				"Permission denied: bad su to target user", // char const * _Nullable failure_message
+				ruid,                                       // const uid_t from_uid
+				username,                                   // char const * _Nonnull from_username
+				NULL,                                       // const uid_t * _Nullable to_uid
+				user,                                       // char const * _Nullable to_username
+				NULL,                                       // char const * _Nullable shell
+				new_argc,                                   // size_t argc
+				np.a,                                       // char const * _Nullable const * _Nonnull argv
+				0,                                          // size_t env_count
+				NULL                                        // char const * _Nullable const * _Nonnull env
+			);
+		}
+#endif
 #ifdef USE_BSM_AUDIT
 		if (audit_submit(AUE_su, auid, EPERM, 1, "bad su %s to %s on %s",
 		    username, user, mytty))
@@ -346,6 +436,25 @@ main(int argc, char *argv[])
 		    pam_strerror(pamh, retcode));
 	pwd = getpwnam(user);
 	if (pwd == NULL) {
+#ifdef __APPLE__
+		if (islibEndpointSecuritySystemess_notify_suAvailable()) {
+			int new_argc = -1;
+			while(np.a[++new_argc]){}
+			soft_ess_notify_su(
+				false,              // bool success
+				"unknown subject",  // char const * _Nullable failure_message
+				ruid,               // const uid_t from_uid
+				username,           // char const * _Nonnull from_username
+				NULL,               // const uid_t * _Nullable to_uid
+				user,               // char const * _Nullable to_username
+				NULL,               // char const * _Nullable shell
+				new_argc,           // size_t argc
+				np.a,               // char const * _Nullable const * _Nonnull argv
+				0,                  // size_t env_count
+				NULL                // char const * _Nullable const * _Nonnull env
+			);
+		}
+#endif
 #ifdef USE_BSM_AUDIT
 		if (audit_submit(AUE_su, auid, EPERM, 1,
 		    "unknown subject: %s", user))
@@ -359,6 +468,30 @@ main(int argc, char *argv[])
 		retcode = pam_chauthtok(pamh,
 			PAM_CHANGE_EXPIRED_AUTHTOK);
 		if (retcode != PAM_SUCCESS) {
+#ifdef __APPLE__
+			if (islibEndpointSecuritySystemess_notify_suAvailable()) {
+				const char	*pam_aerr = pam_strerror(pamh, retcode);
+				if (pam_aerr == NULL)
+					pam_aerr = "Unknown PAM error";
+				char pam_chauthtok_err[256];
+				snprintf(pam_chauthtok_err, 256, "pam_chauthtok: %s",  pam_aerr);
+				int new_argc = -1;
+				while(np.a[++new_argc]){}
+				soft_ess_notify_su(
+					false,              // bool success
+					pam_chauthtok_err,  // char const * _Nullable failure_message
+					ruid,               // const uid_t from_uid
+					username,           // char const * _Nonnull from_username
+					&pwd->pw_uid,       // const uid_t * _Nullable to_uid
+					user,               // char const * _Nullable to_username
+					NULL,               // char const * _Nullable shell
+					new_argc,           // size_t argc
+					np.a,               // char const * _Nullable const * _Nonnull argv
+					0,                  // size_t env_count
+					NULL                // char const * _Nullable const * _Nonnull env
+				);
+			}
+#endif
 #ifdef USE_BSM_AUDIT
 			aerr = pam_strerror(pamh, retcode);
 			if (aerr == NULL)
@@ -373,6 +506,30 @@ main(int argc, char *argv[])
 		}
 	}
 	if (retcode != PAM_SUCCESS) {
+#ifdef __APPLE__
+		if (islibEndpointSecuritySystemess_notify_suAvailable()) {
+			const char	*pam_aerr = pam_strerror(pamh, retcode);
+			if (pam_aerr == NULL)
+				pam_aerr = "Unknown PAM error";
+			char pam_acct_mgmt_err[256];
+			snprintf(pam_acct_mgmt_err, 256, "pam_acct_mgmt: %s", pam_aerr);
+			int new_argc = -1;
+			while(np.a[++new_argc]){}
+			soft_ess_notify_su(
+				false,              // bool success
+				pam_acct_mgmt_err,  // char const * _Nullable failure_message
+				ruid,               // const uid_t from_uid
+				username,           // char const * _Nonnull from_username
+				&pwd->pw_uid,       // const uid_t * _Nullable to_uid
+				user,               // char const * _Nullable to_username
+				NULL,               // char const * _Nullable shell
+				new_argc,           // size_t argc
+				np.a,               // char const * _Nullable const * _Nonnull argv
+				0,                  // size_t env_count
+				NULL                // char const * _Nullable const * _Nonnull env
+			);
+		}
+#endif
 #ifdef USE_BSM_AUDIT
 		if (audit_submit(AUE_su, auid, EPERM, 1, "pam_acct_mgmt: %s",
 		    pam_strerror(pamh, retcode)))
@@ -398,6 +555,8 @@ main(int argc, char *argv[])
 		}
 		lc = login_getclass(class);
 		if (lc == NULL)
+			err(1, "login_getclass");
+		if (lc->lc_class == NULL || strcmp(class, lc->lc_class) != 0)
 			errx(1, "unknown class: %s", class);
 	}
 #endif /* !__APPLE__ */
@@ -410,8 +569,8 @@ main(int argc, char *argv[])
 	else if (pwd->pw_shell && *pwd->pw_shell) {
 #ifdef __APPLE__
 		/* 3825554 */
-		shell = strncpy(shellbuf, pwd->pw_shell, sizeof(shellbuf));
-		shellbuf[sizeof(shellbuf) - 1] = '\0';
+		strlcpy(shellbuf, pwd->pw_shell, sizeof(shellbuf));
+		shell = shellbuf;
 #else
 		shell = pwd->pw_shell;
 #endif /* __APPLE__ */
@@ -448,22 +607,22 @@ main(int argc, char *argv[])
 #ifdef __APPLE__
 	/* 8530846 */
 	if (asthem) {
-        auditinfo_addr_t auinfo = {
-            .ai_termid = { .at_type = AU_IPv4 },
-            .ai_asid = AU_ASSIGN_ASID,
-            .ai_auid = getuid(),
-            .ai_flags = 0,
-        };
-        if (setaudit_addr(&auinfo, sizeof(auinfo)) == 0) {
-            char session[16];
-            snprintf(session, sizeof(session), "%x", auinfo.ai_asid);
-            setenv("SECURITYSESSIONID", session, 1);
-        } else {
+		auditinfo_addr_t auinfo = {
+		    .ai_termid = { .at_type = AU_IPv4 },
+		    .ai_asid = AU_ASSIGN_ASID,
+		    .ai_auid = pwd->pw_uid,
+		    .ai_flags = 0,
+		};
+
+		if (setaudit_addr(&auinfo, sizeof(auinfo)) == 0) {
+		    char session[16];
+		    snprintf(session, sizeof(session), "%x", auinfo.ai_asid);
+		    setenv("SECURITYSESSIONID", session, 1);
+		} else {
 			errx(1, "failed to create session.");
-        }
+		}
 	}
 #endif /* __APPLE__ */
-
 	retcode = pam_setcred(pamh, PAM_ESTABLISH_CRED);
 	if (retcode != PAM_SUCCESS) {
 		syslog(LOG_ERR, "pam_setcred: %s",
@@ -643,7 +802,45 @@ main(int argc, char *argv[])
 		if (ruid != 0)
 			syslog(LOG_NOTICE, "%s to %s%s", username, user,
 			    ontty());
-
+#ifdef __APPLE__
+		if (islibEndpointSecuritySystemess_notify_suAvailable()) {
+			int new_argc = -1;
+			while(np.a[++new_argc]){}
+			int env_count = -1;
+			while(environ[++env_count]){}
+			soft_ess_notify_su(
+				true,                                               // bool success
+				NULL,                                               // char const * _Nullable failure_message
+				ruid,                                               // const uid_t from_uid
+				username,                                           // char const * _Nonnull from_username
+				&pwd->pw_uid,                                       // const uid_t * _Nullable to_uid
+				user,                                               // char const * _Nullable to_username
+				shell,                                              // char const * _Nullable shell
+				new_argc,                                           // size_t argc
+				np.a,                                               // char const * _Nullable const * _Nonnull argv
+				env_count,                                          // size_t env_count
+				(const char *const  _Nullable * _Nonnull) environ   // char const * _Nullable const * _Nonnull env
+			);
+		}
+		if (!strncmp("root", user, strnlen(user, MAXLOGNAME))) {
+			switch (rootless_restricted_environment()) {
+				case 1:
+					if (strncmp("/bin/sh", shell, sizeof("/bin/sh"))) {
+							errx(1, "Refusing to spawn shell other than \"/bin/sh\" as root during installer");
+					}
+					break;
+				case 0:
+					// Not in a restricted environment
+					break;
+				case -1:
+					err(1, "Error when checking for rootless environment");
+					break;
+				default:
+					errx(1, "Unexpected return value from rootless_restricted_envrionment");
+					break;
+			}
+		}
+#endif /* __APPLE__ */
 		execv(shell, np.b);
 		err(1, "%s", shell);
 	}

@@ -1,5 +1,7 @@
 #!/bin/sh
 #
+# SPDX-License-Identifier: BSD-2-Clause-FreeBSD
+#
 # Copyright (c) September 1995 Wolfram Schneider <wosch@FreeBSD.org>. Berlin.
 # All rights reserved.
 #
@@ -26,9 +28,10 @@
 #
 # updatedb - update locate database for local mounted filesystems
 #
-# $FreeBSD: src/usr.bin/locate/locate/updatedb.sh,v 1.20 2005/11/12 12:45:08 grog Exp $
+# $FreeBSD$
 
 if [ "$(id -u)" = "0" ]; then
+#ifdef __APPLE__
 	rc=0
 	export FCODES=`sudo -u nobody mktemp -t updatedb`
 	chown nobody $FCODES
@@ -38,6 +41,11 @@ if [ "$(id -u)" = "0" ]; then
 	fi
 	rm $FCODES
 	exit $rc
+#else
+#	echo ">>> WARNING" 1>&2
+#	echo ">>> Executing updatedb as root.  This WILL reveal all filenames" 1>&2
+#	echo ">>> on your machine to all login users, which is a security risk." 1>&2
+#endif
 fi
 : ${LOCATE_CONFIG="/etc/locate.rc"}
 if [ -f "$LOCATE_CONFIG" -a -r "$LOCATE_CONFIG" ]; then
@@ -56,51 +64,72 @@ PATH=$LIBEXECDIR:/bin:/usr/bin:$PATH; export PATH
 # 6497475
 set -o noglob
 
-: ${mklocatedb:=locate.mklocatedb}      # make locate database program
-: ${FCODES:=/var/db/locate.database}    # the database
-: ${SEARCHPATHS:="/"}                   # directories to be put in the database
-: ${PRUNEPATHS:="/private/tmp /private/var/folders /private/var/tmp */Backups.backupdb"} # unwanted directories
-: ${FILESYSTEMS:="hfs ufs apfs"}        # allowed filesystems
+: ${mklocatedb:=locate.mklocatedb}	 # make locate database program
+: ${FCODES:=/var/db/locate.database}	 # the database
+: ${SEARCHPATHS="/"}		# directories to be put in the database
+#ifdef __APPLE__
+: ${PRUNEPATHS="/private/tmp /private/var/folders /private/var/tmp */Backups.backupdb"} # unwanted directories
+: ${PRUNEDIRS=""}	# unwanted directories, in any parent
+: ${FILESYSTEMS="hfs ufs apfs"}		# allowed filesystems
+#else
+#: ${PRUNEPATHS="/tmp /usr/tmp /var/tmp /var/db/portsnap /var/db/freebsd-update"} # unwanted directories
+#: ${PRUNEDIRS=".zfs"}	# unwanted directories, in any parent
+#: ${FILESYSTEMS="$(lsvfs | tail -n +3 | \
+#	egrep -vw "loopback|network|synthetic|read-only|0" | \
+#	cut -d " " -f1)"}		# allowed filesystems
+#endif
 : ${find:=find}
 
-case X"$SEARCHPATHS" in 
-	X) echo "$0: empty variable SEARCHPATHS"; exit 1;; esac
-case X"$FILESYSTEMS" in 
-	X) echo "$0: empty variable FILESYSTEMS"; exit 1;; esac
+if [ -z "$SEARCHPATHS" ]; then
+	echo "$0: empty variable SEARCHPATHS" >&2; exit 1
+fi
+if [ -z "$FILESYSTEMS" ]; then
+	echo "$0: empty variable FILESYSTEMS" >&2; exit 1
+fi
 
 # Make a list a paths to exclude in the locate run
 excludes="! (" or=""
 for fstype in $FILESYSTEMS
 do
-	excludes="$excludes $or -fstype $fstype"
-	or="-or"
+       excludes="$excludes $or -fstype $fstype"
+       or="-or"
 done
 excludes="$excludes ) -prune"
 
-case X"$PRUNEPATHS" in
-	X) ;;
-	*) for path in $PRUNEPATHS
-	do
+if [ -n "$PRUNEPATHS" ]; then
+	for path in $PRUNEPATHS; do 
 		excludes="$excludes -or -path $path -prune"
-	done;;
-esac
+	done
+fi
 
+if [ -n "$PRUNEDIRS" ]; then
+	for dir in $PRUNEDIRS; do
+		excludes="$excludes -or -name $dir -type d -prune"
+	done
+fi
+
+#ifdef __APPLE__
 # Ignore the target of firmlinks
 while read firmlink; do
 	excludes="$excludes -or -path $firmlink -prune"
 done <<< "$(awk -F'\t' '{print "/System/Volumes/Data/" $2}' /usr/share/firmlinks)"
+#endif
 
 tmp=$TMPDIR/_updatedb$$
+#ifdef __APPLE__
 trap 'rm -f $tmp; rmdir $TMPDIR; exit' 0 1 2 3 5 10 15
+#else
+#trap 'rm -f $tmp; rmdir $TMPDIR' 0 1 2 3 5 10 15
+#endif
 
 # search locally
-# echo $find $SEARCHPATHS $excludes -or -print && exit
 if $find -s $SEARCHPATHS $excludes -or -print 2>/dev/null |
         $mklocatedb -presort > $tmp
 then
-	case X"`$find $tmp -size -257c -print`" in
-		X) cat $tmp > $FCODES;;
-		*) echo "updatedb: locate database $tmp is empty"
-		   exit 1
-	esac
+	if [ -n "$($find $tmp -size -257c -print)" ]; then
+		echo "updatedb: locate database $tmp is empty" >&2
+		exit 1
+	else
+		cat $tmp > $FCODES		# should be cp?
+	fi
 fi
