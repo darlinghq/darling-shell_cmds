@@ -59,6 +59,8 @@ add_darling_executable(test-bin test/test.c)
 add_darling_executable(time time/time.c)
 add_darling_executable(uname uname/uname.c)
 add_darling_executable(users users/users.cc)
+# users.cc is C++ (iostream, std::set), so it needs libc++ and its ABI runtime.
+target_link_libraries(users cxx)
 add_darling_executable(what what/what.c)
 add_darling_executable(whereis whereis/whereis.c)
 add_darling_executable(which which/which.c)
@@ -75,7 +77,9 @@ add_darling_executable(hexdump hexdump/conv.c  hexdump/display.c  hexdump/hexdum
 add_darling_executable(jot jot/jot.c)
 add_darling_executable(id id/id.c)
 add_darling_executable(lastcomm lastcomm/lastcomm.c)
+add_darling_executable(lockf lockf/lockf.c)
 add_darling_executable(logname logname/logname.c)
+add_darling_executable(realpath realpath/realpath.c)
 add_darling_executable(path_helper path_helper/path_helper.c)
 add_darling_executable(expr ${CMAKE_CURRENT_BINARY_DIR}/expr.c)
 
@@ -95,7 +99,7 @@ install(PROGRAMS $<TARGET_FILE:test-bin>
 
 install(TARGETS env which basename dirname apply nohup getopt true false killall mktemp
 	nice printenv printf renice script seq systime shlock id
-	tee time uname jot lastcomm logname
+	tee time uname jot lastcomm lockf logname realpath
 	users what whereis xargs find hexdump hostname yes who
 	DESTINATION libexec/darling/usr/bin)
 
@@ -113,7 +117,7 @@ set(man1
 	alias/builtin.1
 	apply/apply.1
 	basename/basename.1
-	basename/dirname.1
+	dirname/dirname.1
 	date/date.1
 	echo/echo.1
 	env/env.1
@@ -132,6 +136,7 @@ set(man1
 	killall/killall.1
 	lastcomm/lastcomm.1
 	locate/locate/locate.1
+	lockf/lockf.1
 	logname/logname.1
 	mktemp/mktemp.1
 	nice/nice.1
@@ -139,6 +144,7 @@ set(man1
 	printenv/printenv.1
 	printf/printf.1
 	pwd/pwd.1
+	realpath/realpath.1
 	script/script.1
 	seq/seq.1
 	shlock/shlock.1
