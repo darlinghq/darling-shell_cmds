@@ -1,6 +1,4 @@
 /*-
- * SPDX-License-Identifier: BSD-3-Clause
- *
  * Copyright (c) 1994
  *	The Regents of the University of California.  All rights reserved.
  *
@@ -15,7 +13,11 @@
  * 2. Redistributions in binary form must reproduce the above copyright
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
- * 3. Neither the name of the University nor the names of its contributors
+ * 3. All advertising materials mentioning features or use of this software
+ *    must display the following acknowledgement:
+ *	This product includes software developed by the University of
+ *	California, Berkeley and its contributors.
+ * 4. Neither the name of the University nor the names of its contributors
  *    may be used to endorse or promote products derived from this software
  *    without specific prior written permission.
  *
@@ -39,19 +41,13 @@ static char sccsid[] = "@(#)apply.c	8.4 (Berkeley) 4/4/94";
 #endif
 
 #include <sys/cdefs.h>
-__FBSDID("$FreeBSD$");
+__RCSID("$FreeBSD: src/usr.bin/apply/apply.c,v 1.22 2002/07/14 18:22:12 alfred Exp $");
 
 #include <sys/types.h>
-#ifndef __APPLE__
-#include <sys/sbuf.h>
-#else
-#include <usbuf.h>
-#endif
 #include <sys/wait.h>
 
 #include <ctype.h>
 #include <err.h>
-#include <errno.h>
 #include <paths.h>
 #include <signal.h>
 #include <stdio.h>
@@ -59,21 +55,16 @@ __FBSDID("$FreeBSD$");
 #include <string.h>
 #include <unistd.h>
 
-#define ISMAGICNO(p) \
-	    (p)[0] == magic && isdigit((unsigned char)(p)[1]) && (p)[1] != '0'
+#define EXEC	"exec "
 
-static int	exec_shell(const char *, const char *, const char *);
+static int	exec_shell(const char *, char *, char *);
 static void	usage(void);
 
 int
-main(int argc, char *argv[])
-{
-	struct sbuf *cmdbuf;
-	long arg_max;
-	int ch, debug, i, magic, n, nargs, rval;
-	size_t cmdsize;
-	char buf[4];
-	char *cmd, *name, *p, *shell, *slashp, *tmpshell;
+main(int argc, char *argv[]) {
+	int ch, debug, i, magic, n, nargs, offset, rval;
+	size_t clen, cmdsize, l;
+	char *c, *cmd, *name, *p, *q, *shell, *slashp, *tmpshell;
 
 	debug = 0;
 	magic = '%';		/* Default magic char is `%'. */
@@ -81,7 +72,7 @@ main(int argc, char *argv[])
 	while ((ch = getopt(argc, argv, "a:d0123456789")) != -1)
 		switch (ch) {
 		case 'a':
-			if (optarg[0] == '\0' || optarg[1] != '\0')
+			if (optarg[1] != '\0')
 				errx(1,
 				    "illegal magic character specification");
 			magic = optarg[0];
@@ -111,7 +102,7 @@ main(int argc, char *argv[])
 	 * largest one.
 	 */
 	for (n = 0, p = argv[0]; *p != '\0'; ++p)
-		if (ISMAGICNO(p)) {
+		if (p[0] == magic && isdigit(p[1]) && p[1] != '0') {
 			++p;
 			if (p[0] - '0' > n)
 				n = p[0] - '0';
@@ -140,19 +131,28 @@ main(int argc, char *argv[])
 	 * Allocate enough space to hold the maximum command.  Save the
 	 * size to pass to snprintf().
 	 */
-	if (n == 0) {
-		cmdsize = strlen(argv[0]) + 9 * (sizeof(" %1") - 1) + 1;
-		if ((cmd = malloc(cmdsize)) == NULL)
-			err(1, NULL);
-		strlcpy(cmd, argv[0], cmdsize);
+	cmdsize = sizeof(EXEC) - 1 + strlen(argv[0])
+	    + 9 * (sizeof(" %1") - 1) + 1;
+	if ((cmd = malloc(cmdsize)) == NULL)
+		err(1, NULL);
 
+	if (n == 0) {
 		/* If nargs not set, default to a single argument. */
 		if (nargs == -1)
 			nargs = 1;
 
+		p = cmd;
+		offset = snprintf(cmd, cmdsize, EXEC "%s", argv[0]);
+		if ((size_t)offset >= cmdsize)
+			err(1, "snprintf() failed");
+		p += offset;
+		cmdsize -= offset;
 		for (i = 1; i <= nargs; i++) {
-			snprintf(buf, sizeof(buf), " %c%d", magic, i);
-			strlcat(cmd, buf, cmdsize);
+			offset = snprintf(p, cmdsize, " %c%d", magic, i);
+			if ((size_t)offset >= cmdsize)
+				err(1, "snprintf() failed");
+			p += offset;
+			cmdsize -= offset;
 		}
 
 		/*
@@ -162,16 +162,19 @@ main(int argc, char *argv[])
 		if (nargs == 0)
 			nargs = 1;
 	} else {
-		if ((cmd = strdup(argv[0])) == NULL)
-			err(1, NULL);
+		offset = snprintf(cmd, cmdsize, EXEC "%s", argv[0]);
+		if ((size_t)offset >= cmdsize)
+			err(1, "snprintf() failed");
 		nargs = n;
 	}
 
-	cmdbuf = sbuf_new(NULL, NULL, 1024, SBUF_AUTOEXTEND);
-	if (cmdbuf == NULL)
+	/*
+	 * Grab some space in which to build the command.  Allocate
+	 * as necessary later, but no reason to build it up slowly
+	 * for the normal case.
+	 */
+	if ((c = malloc(clen = 1024)) == NULL)
 		err(1, NULL);
-
-	arg_max = sysconf(_SC_ARG_MAX);
 
 	/*
 	 * (argc) and (argv) are still offset by one to make it simpler to
@@ -179,39 +182,43 @@ main(int argc, char *argv[])
 	 * equals 1 means that all the (argv) has been consumed.
 	 */
 	for (rval = 0; argc > nargs; argc -= nargs, argv += nargs) {
-		sbuf_clear(cmdbuf);
-		if (sbuf_cat(cmdbuf, "exec ") != 0)
-			err(1, "sbuf");
+		/*
+		 * Find a max value for the command length, and ensure
+		 * there's enough space to build it.
+		 */
+		for (l = strlen(cmd), i = 0; i < nargs; i++)
+			l += strlen(argv[i+1]);
+		if (l > clen && (c = realloc(c, clen = l)) == NULL)
+			err(1, NULL);
+
 		/* Expand command argv references. */
-		for (p = cmd; *p != '\0'; ++p) {
-			if (ISMAGICNO(p)) {
-				if (sbuf_cat(cmdbuf, argv[*++p - '0']) != 0)
-					err(1, "sbuf");
-			} else {
-				if (sbuf_putc(cmdbuf, *p) != 0)
-					err(1, "sbuf");
-			}
-			if (sbuf_len(cmdbuf) > arg_max)
-				errc(1, E2BIG, NULL);
-		}
+		for (p = cmd, q = c; *p != '\0'; ++p)
+			if (p[0] == magic && isdigit(p[1]) && p[1] != '0') {
+				offset = snprintf(q, l, "%s",
+				    argv[(++p)[0] - '0']);
+				if ((size_t)offset >= l)
+					err(1, "snprintf() failed");
+				q += offset;
+				l -= offset;
+			} else
+				*q++ = *p;
 
 		/* Terminate the command string. */
-		if (sbuf_finish(cmdbuf) != 0)
-			err(1, "sbuf");
+		*q = '\0';
 
 		/* Run the command. */
 		if (debug)
-			(void)printf("%s\n", sbuf_data(cmdbuf));
+			(void)printf("%s\n", c);
 		else
-			if (exec_shell(sbuf_data(cmdbuf), shell, name))
+			if (exec_shell(c, shell, name))
 				rval = 1;
 	}
 
 	if (argc != 1)
 		errx(1, "expecting additional argument%s after \"%s\"",
-		    (nargs - argc) ? "s" : "", argv[argc - 1]);
+	    (nargs - argc) ? "s" : "", argv[argc - 1]);
 	free(cmd);
-	sbuf_delete(cmdbuf);
+	free(c);
 	free(shell);
 	exit(rval);
 }
@@ -222,7 +229,7 @@ main(int argc, char *argv[])
  * 	arguments.
  */
 static int
-exec_shell(const char *command, const char *use_shell, const char *use_name)
+exec_shell(const char *command, char *use_shell, char *use_name)
 {
 	pid_t pid;
 	int omask, pstat;
@@ -232,9 +239,9 @@ exec_shell(const char *command, const char *use_shell, const char *use_name)
 		return(1);
 
 	omask = sigblock(sigmask(SIGCHLD));
-	switch(pid = fork()) {
+	switch(pid = vfork()) {
 	case -1:			/* error */
-		err(1, "fork");
+		err(1, "vfork");
 	case 0:				/* child */
 		(void)sigsetmask(omask);
 		execl(use_shell, use_name, "-c", command, (char *)NULL);
@@ -250,7 +257,7 @@ exec_shell(const char *command, const char *use_shell, const char *use_name)
 	return(pid == -1 ? -1 : pstat);
 }
 
-static void
+void
 usage(void)
 {
 
