@@ -2,7 +2,7 @@
 
 ## Upstream URL
 
-https://github.com/apple-oss-distributions/shell_cmds/tree/shell_cmds-216.60.1
+https://github.com/apple-oss-distributions/shell_cmds/tree/shell_cmds-329
 
 ## Updating Source
 

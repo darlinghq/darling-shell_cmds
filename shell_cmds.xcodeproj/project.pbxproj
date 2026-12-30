@@ -38,6 +38,7 @@
 				D073AD0529009B70002A6563 /* PBXTargetDependency */,
 				D073AD0729009B70002A6563 /* PBXTargetDependency */,
 				D073AD0929009B70002A6563 /* PBXTargetDependency */,
+				2AEC87FC2B0D9A4100D6C838 /* PBXTargetDependency */,
 				D073AD0B29009B70002A6563 /* PBXTargetDependency */,
 				D073AD0D29009B70002A6563 /* PBXTargetDependency */,
 				D073AD0F29009B70002A6563 /* PBXTargetDependency */,
@@ -51,6 +52,7 @@
 				D073AD2129009B70002A6563 /* PBXTargetDependency */,
 				D073AD2329009B70002A6563 /* PBXTargetDependency */,
 				D073AD2529009B70002A6563 /* PBXTargetDependency */,
+				CB1748042DEF92140078A5F7 /* PBXTargetDependency */,
 				D073AD2929009B70002A6563 /* PBXTargetDependency */,
 				D073AD2B29009B70002A6563 /* PBXTargetDependency */,
 				D073AD2D29009B70002A6563 /* PBXTargetDependency */,
@@ -99,6 +101,7 @@
 				FCBA166914A146D000AA698B /* PBXTargetDependency */,
 				FCE30EE314B539BF00CC0294 /* PBXTargetDependency */,
 				FCE30EE514B539BF00CC0294 /* PBXTargetDependency */,
+				2AEC88002B0D9A5F00D6C838 /* PBXTargetDependency */,
 				FCBA166B14A146D000AA698B /* PBXTargetDependency */,
 				FCBA166F14A146D000AA698B /* PBXTargetDependency */,
 				FCBA167114A146D000AA698B /* PBXTargetDependency */,
@@ -113,6 +116,7 @@
 				FD6060BB1B7C03BC004BCA6A /* PBXTargetDependency */,
 				FCBA168314A146D000AA698B /* PBXTargetDependency */,
 				FCBA168514A146D000AA698B /* PBXTargetDependency */,
+				CB1748002DEF91E10078A5F7 /* PBXTargetDependency */,
 				FCBA168714A146D000AA698B /* PBXTargetDependency */,
 				FCBA168914A146D000AA698B /* PBXTargetDependency */,
 				FCBA168B14A146D000AA698B /* PBXTargetDependency */,
@@ -158,6 +162,7 @@
 				FCE30F6B14B619E600CC0294 /* PBXTargetDependency */,
 				FCE30F6D14B619E600CC0294 /* PBXTargetDependency */,
 				FCE30F6F14B619E600CC0294 /* PBXTargetDependency */,
+				2AEC87FE2B0D9A5400D6C838 /* PBXTargetDependency */,
 				FCE30F7114B619E600CC0294 /* PBXTargetDependency */,
 				FCE30F7314B619E600CC0294 /* PBXTargetDependency */,
 				FCE30F7514B619E600CC0294 /* PBXTargetDependency */,
@@ -171,6 +176,7 @@
 				FCE30F8514B619E600CC0294 /* PBXTargetDependency */,
 				FD6060B91B7C03B3004BCA6A /* PBXTargetDependency */,
 				FCE30F8714B619E600CC0294 /* PBXTargetDependency */,
+				CB1748022DEF91F00078A5F7 /* PBXTargetDependency */,
 				FCE30F8914B619E600CC0294 /* PBXTargetDependency */,
 				FCE30F8B14B619E600CC0294 /* PBXTargetDependency */,
 				FCE30F8D14B619E600CC0294 /* PBXTargetDependency */,
@@ -330,11 +336,12 @@
 		2A14608F275360D9003C7EC3 /* regress.sh in Copy Test Files */ = {isa = PBXBuildFile; fileRef = 2A14606E2753606D003C7EC3 /* regress.sh */; };
 		2A2661C4290F80CA00397747 /* mktemp_test.sh in Copy Test Files */ = {isa = PBXBuildFile; fileRef = 2A2661C2290F809000397747 /* mktemp_test.sh */; };
 		2A95BB3E26FD9B8400A7928E /* users.cc in Sources */ = {isa = PBXBuildFile; fileRef = 2A95BB3D26FD9B8400A7928E /* users.cc */; };
-		2A96BED6299766A500F1705B /* find_test.sh in Copy Test Files */ = {isa = PBXBuildFile; fileRef = 2A145F7E2753576D003C7EC3 /* find_test.sh */; };
-		2A96BEC12996EB3900F1705B /* su_test.sh in Copy Test Files */ = {isa = PBXBuildFile; fileRef = 2A96BEC02996EB2F00F1705B /* su_test.sh */; };
-		2A96BED22997245A00F1705B /* su_test_setauid.c in Sources */ = {isa = PBXBuildFile; fileRef = 2A96BEC22997242000F1705B /* su_test_setauid.c */; };
 		2A96BEB4299625C900F1705B /* killall_test_prog.c in Sources */ = {isa = PBXBuildFile; fileRef = 2A96BEAF299625BA00F1705B /* killall_test_prog.c */; };
 		2A96BEBF2996266900F1705B /* killall_test.sh in Copy Test Files */ = {isa = PBXBuildFile; fileRef = 2A96BEBD2996263700F1705B /* killall_test.sh */; };
+		2A96BEC12996EB3900F1705B /* su_test.sh in Copy Test Files */ = {isa = PBXBuildFile; fileRef = 2A96BEC02996EB2F00F1705B /* su_test.sh */; };
+		2A96BED22997245A00F1705B /* su_test_setauid.c in Sources */ = {isa = PBXBuildFile; fileRef = 2A96BEC22997242000F1705B /* su_test_setauid.c */; };
+		2A96BED6299766A500F1705B /* find_test.sh in Copy Test Files */ = {isa = PBXBuildFile; fileRef = 2A145F7E2753576D003C7EC3 /* find_test.sh */; };
+		2A9E2A222B13075E00F5F14D /* lockf_test.sh in Copy Test Files */ = {isa = PBXBuildFile; fileRef = 2A9E2A202B13072500F5F14D /* lockf_test.sh */; };
 		2AC6B58D269FF613006AA0B7 /* realpath.c in Sources */ = {isa = PBXBuildFile; fileRef = 2AC6B58C269FF613006AA0B7 /* realpath.c */; };
 		2AC6B58E269FF622006AA0B7 /* realpath.1 in CopyFiles */ = {isa = PBXBuildFile; fileRef = 2AC6B58B269FF613006AA0B7 /* realpath.1 */; };
 		321E21A7282EAD5A00B19344 /* Icontinuation.out in Copy Test Files */ = {isa = PBXBuildFile; fileRef = 321E21A5282EACF900B19344 /* Icontinuation.out */; };
@@ -344,7 +351,14 @@
 		A7892F0C29417BA600BC28EB /* test_su_es_events.py in Copy Test Files */ = {isa = PBXBuildFile; fileRef = A7892F0A293EC2EE00BC28EB /* test_su_es_events.py */; };
 		C686857A154725700025D623 /* systime.c in Sources */ = {isa = PBXBuildFile; fileRef = C6868579154725700025D623 /* systime.c */; };
 		C686857C154725700025D623 /* systime.1 in CopyFiles */ = {isa = PBXBuildFile; fileRef = C686857B154725700025D623 /* systime.1 */; };
+		CB0EC49B290306CC004E5A63 /* libxo.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = CB0EC49A290306CB004E5A63 /* libxo.tbd */; };
+		CB0EC49D290306DC004E5A63 /* libutil.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = CB0EC49C290306DC004E5A63 /* libutil.tbd */; };
+		CB1205102A4DEA29008069F2 /* stdbuf.c in Sources */ = {isa = PBXBuildFile; fileRef = CB12050E2A4DEA28008069F2 /* stdbuf.c */; };
+		CB1205112A4DEA33008069F2 /* stdbuf.1 in CopyFiles */ = {isa = PBXBuildFile; fileRef = CB12050F2A4DEA28008069F2 /* stdbuf.1 */; };
+		CB1205152A54310B008069F2 /* libsbuf.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = CB1205142A54310B008069F2 /* libsbuf.tbd */; };
 		CB2E9CF628B8F24000F6C10B /* renice_test.sh in Copy Test Files */ = {isa = PBXBuildFile; fileRef = CB2E9CF528B8F24000F6C10B /* renice_test.sh */; };
+		CB4251CF297AC86C00373DFD /* libsbuf.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = CB4251CE297AC85900373DFD /* libsbuf.tbd */; };
+		CB76E9222CB48B1100266D3F /* env_test.sh in Copy Test Files */ = {isa = PBXBuildFile; fileRef = CB76E9212CB48AFA00266D3F /* env_test.sh */; };
 		CB822FD92A60A8DC00913E2B /* regress.R-1.out in Copy Test Files */ = {isa = PBXBuildFile; fileRef = CB822FD82A60A8C200913E2B /* regress.R-1.out */; };
 		CB822FDA2A60A8E100913E2B /* regress.n2147483647.out in Copy Test Files */ = {isa = PBXBuildFile; fileRef = CB822FD72A60A8C200913E2B /* regress.n2147483647.out */; };
 		CBA040002909C08B00A51845 /* script_test.sh in Copy Test Files */ = {isa = PBXBuildFile; fileRef = CBA03FFF2909C08B00A51845 /* script_test.sh */; };
@@ -529,6 +543,13 @@
 			remoteGlobalIDString = 2AC6B582269FF5B1006AA0B7;
 			remoteInfo = realpath;
 		};
+		2A96BEBB299625FB00F1705B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FC80BF5714A05A2F00C6F7F5 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2A96BEB1299625C900F1705B;
+			remoteInfo = killall_test_prog;
+		};
 		2A96BED3299724AD00F1705B /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = FC80BF5714A05A2F00C6F7F5 /* Project object */;
@@ -536,12 +557,26 @@
 			remoteGlobalIDString = 2A96BEC42997243200F1705B;
 			remoteInfo = su_test_setauid;
 		};
-		2A96BEBB299625FB00F1705B /* PBXContainerItemProxy */ = {
+		2AEC87FB2B0D9A4100D6C838 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = FC80BF5714A05A2F00C6F7F5 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 2A96BEB1299625C900F1705B;
-			remoteInfo = killall_test_prog;
+			remoteGlobalIDString = 90FB066A271F8F57005007F5;
+			remoteInfo = lockf;
+		};
+		2AEC87FD2B0D9A5400D6C838 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FC80BF5714A05A2F00C6F7F5 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 90FB066A271F8F57005007F5;
+			remoteInfo = lockf;
+		};
+		2AEC87FF2B0D9A5F00D6C838 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FC80BF5714A05A2F00C6F7F5 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 90FB066A271F8F57005007F5;
+			remoteInfo = lockf;
 		};
 		C6868580154725990025D623 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -556,6 +591,27 @@
 			proxyType = 1;
 			remoteGlobalIDString = C6868575154725700025D623;
 			remoteInfo = systime;
+		};
+		CB1747FF2DEF91E10078A5F7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FC80BF5714A05A2F00C6F7F5 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CB1205072A4DE9C7008069F2;
+			remoteInfo = stdbuf;
+		};
+		CB1748012DEF91F00078A5F7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FC80BF5714A05A2F00C6F7F5 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CB1205072A4DE9C7008069F2;
+			remoteInfo = stdbuf;
+		};
+		CB1748032DEF92140078A5F7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FC80BF5714A05A2F00C6F7F5 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CB1205072A4DE9C7008069F2;
+			remoteInfo = stdbuf;
 		};
 		D073ACE029009B70002A6563 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -1818,6 +1874,17 @@
 			name = "Copy Test Files";
 			runOnlyForDeploymentPostprocessing = 1;
 		};
+		2A96BEBE2996264400F1705B /* Copy Test Files */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 8;
+			dstPath = /AppleInternal/Tests/shell_cmds/killall;
+			dstSubfolderSpec = 0;
+			files = (
+				2A96BEBF2996266900F1705B /* killall_test.sh in Copy Test Files */,
+			);
+			name = "Copy Test Files";
+			runOnlyForDeploymentPostprocessing = 1;
+		};
 		2A96BED52997668800F1705B /* Copy Test Files */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 8;
@@ -1829,13 +1896,13 @@
 			name = "Copy Test Files";
 			runOnlyForDeploymentPostprocessing = 1;
 		};
-		2A96BEBE2996264400F1705B /* Copy Test Files */ = {
+		2A9E2A212B13074700F5F14D /* Copy Test Files */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 8;
-			dstPath = /AppleInternal/Tests/shell_cmds/killall;
+			dstPath = /AppleInternal/Tests/shell_cmds/lockf;
 			dstSubfolderSpec = 0;
 			files = (
-				2A96BEBF2996266900F1705B /* killall_test.sh in Copy Test Files */,
+				2A9E2A222B13075E00F5F14D /* lockf_test.sh in Copy Test Files */,
 			);
 			name = "Copy Test Files";
 			runOnlyForDeploymentPostprocessing = 1;
@@ -1882,6 +1949,16 @@
 			);
 			runOnlyForDeploymentPostprocessing = 1;
 		};
+		CB1205062A4DE9C7008069F2 /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = /usr/share/man/man1/;
+			dstSubfolderSpec = 0;
+			files = (
+				CB1205112A4DEA33008069F2 /* stdbuf.1 in CopyFiles */,
+			);
+			runOnlyForDeploymentPostprocessing = 1;
+		};
 		CB2E9CF428B8F1FF00F6C10B /* Copy Test Files */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 8;
@@ -1911,6 +1988,17 @@
 			dstSubfolderSpec = 0;
 			files = (
 				CBB338932981A56D002C6735 /* path_helper_test.sh in Copy Test Files */,
+			);
+			name = "Copy Test Files";
+			runOnlyForDeploymentPostprocessing = 1;
+		};
+		CBCDE6D32CB4882D00AD91BD /* Copy Test Files */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 8;
+			dstPath = /AppleInternal/Tests/shell_cmds/env;
+			dstSubfolderSpec = 0;
+			files = (
+				CB76E9222CB48B1100266D3F /* env_test.sh in Copy Test Files */,
 			);
 			name = "Copy Test Files";
 			runOnlyForDeploymentPostprocessing = 1;
@@ -2615,12 +2703,13 @@
 		2A1460792753606E003C7EC3 /* regress.n1.out */ = {isa = PBXFileReference; lastKnownFileType = text; name = regress.n1.out; path = tests/regress.n1.out; sourceTree = "<group>"; };
 		2A2661C2290F809000397747 /* mktemp_test.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; name = mktemp_test.sh; path = tests/mktemp_test.sh; sourceTree = "<group>"; };
 		2A95BB3D26FD9B8400A7928E /* users.cc */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = users.cc; sourceTree = "<group>"; };
-		2A96BEC02996EB2F00F1705B /* su_test.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = su_test.sh; sourceTree = "<group>"; };
-		2A96BEC22997242000F1705B /* su_test_setauid.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = su_test_setauid.c; sourceTree = "<group>"; };
-		2A96BED12997243200F1705B /* su_test_setauid */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = su_test_setauid; sourceTree = BUILT_PRODUCTS_DIR; };
 		2A96BEAF299625BA00F1705B /* killall_test_prog.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = killall_test_prog.c; path = tests/killall_test_prog.c; sourceTree = "<group>"; };
 		2A96BEBA299625C900F1705B /* killall_test_prog */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = killall_test_prog; sourceTree = BUILT_PRODUCTS_DIR; };
 		2A96BEBD2996263700F1705B /* killall_test.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; name = killall_test.sh; path = tests/killall_test.sh; sourceTree = "<group>"; };
+		2A96BEC02996EB2F00F1705B /* su_test.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = su_test.sh; sourceTree = "<group>"; };
+		2A96BEC22997242000F1705B /* su_test_setauid.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = su_test_setauid.c; sourceTree = "<group>"; };
+		2A96BED12997243200F1705B /* su_test_setauid */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = su_test_setauid; sourceTree = BUILT_PRODUCTS_DIR; };
+		2A9E2A202B13072500F5F14D /* lockf_test.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; name = lockf_test.sh; path = tests/lockf_test.sh; sourceTree = "<group>"; };
 		2AC6B58A269FF5B1006AA0B7 /* realpath */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = realpath; sourceTree = BUILT_PRODUCTS_DIR; };
 		2AC6B58B269FF613006AA0B7 /* realpath.1 */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.man; path = realpath.1; sourceTree = "<group>"; };
 		2AC6B58C269FF613006AA0B7 /* realpath.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = realpath.c; sourceTree = "<group>"; };
@@ -2635,7 +2724,15 @@
 		C6868576154725700025D623 /* systime */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = systime; sourceTree = BUILT_PRODUCTS_DIR; };
 		C6868579154725700025D623 /* systime.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = systime.c; sourceTree = "<group>"; };
 		C686857B154725700025D623 /* systime.1 */ = {isa = PBXFileReference; lastKnownFileType = text.man; path = systime.1; sourceTree = "<group>"; };
+		CB0EC49A290306CB004E5A63 /* libxo.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libxo.tbd; path = usr/lib/libxo.tbd; sourceTree = SDKROOT; };
+		CB0EC49C290306DC004E5A63 /* libutil.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libutil.tbd; path = usr/lib/libutil.tbd; sourceTree = SDKROOT; };
+		CB1205082A4DE9C7008069F2 /* stdbuf */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = stdbuf; sourceTree = BUILT_PRODUCTS_DIR; };
+		CB12050E2A4DEA28008069F2 /* stdbuf.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = stdbuf.c; sourceTree = "<group>"; };
+		CB12050F2A4DEA28008069F2 /* stdbuf.1 */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.man; path = stdbuf.1; sourceTree = "<group>"; };
+		CB1205142A54310B008069F2 /* libsbuf.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libsbuf.tbd; path = usr/lib/libsbuf.tbd; sourceTree = SDKROOT; };
 		CB2E9CF528B8F24000F6C10B /* renice_test.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; name = renice_test.sh; path = tests/renice_test.sh; sourceTree = "<group>"; };
+		CB4251CE297AC85900373DFD /* libsbuf.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libsbuf.tbd; path = usr/lib/libsbuf.tbd; sourceTree = SDKROOT; };
+		CB76E9212CB48AFA00266D3F /* env_test.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = env_test.sh; sourceTree = "<group>"; };
 		CB822FD72A60A8C200913E2B /* regress.n2147483647.out */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = regress.n2147483647.out; path = tests/regress.n2147483647.out; sourceTree = "<group>"; };
 		CB822FD82A60A8C200913E2B /* regress.R-1.out */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = "regress.R-1.out"; path = "tests/regress.R-1.out"; sourceTree = "<group>"; };
 		CBA03FFF2909C08B00A51845 /* script_test.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; name = script_test.sh; path = tests/script_test.sh; sourceTree = "<group>"; };
@@ -2926,14 +3023,14 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		2A96BEC82997243200F1705B /* Frameworks */ = {
+		2A96BEB5299625C900F1705B /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		2A96BEB5299625C900F1705B /* Frameworks */ = {
+		2A96BEC82997243200F1705B /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -2979,6 +3076,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CB4251CF297AC86C00373DFD /* libsbuf.tbd in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3246,6 +3344,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CB1205152A54310B008069F2 /* libsbuf.tbd in Frameworks */,
+				CB0EC49D290306DC004E5A63 /* libutil.tbd in Frameworks */,
+				CB0EC49B290306CC004E5A63 /* libxo.tbd in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3563,6 +3664,14 @@
 			name = tests;
 			sourceTree = "<group>";
 		};
+		2A9E2A1F2B13071000F5F14D /* tests */ = {
+			isa = PBXGroup;
+			children = (
+				2A9E2A202B13072500F5F14D /* lockf_test.sh */,
+			);
+			name = tests;
+			sourceTree = "<group>";
+		};
 		2AC6B578269FF533006AA0B7 /* realpath */ = {
 			isa = PBXGroup;
 			children = (
@@ -3577,6 +3686,7 @@
 			children = (
 				90FB0671271F8F80005007F5 /* lockf.1 */,
 				90FB0672271F8F80005007F5 /* lockf.c */,
+				2A9E2A1F2B13071000F5F14D /* tests */,
 			);
 			path = lockf;
 			sourceTree = "<group>";
@@ -3584,7 +3694,10 @@
 		A7892F06293DE8E700BC28EB /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				CB1205142A54310B008069F2 /* libsbuf.tbd */,
 				A7892F07293DE8E700BC28EB /* libEndpointSecuritySystem.tbd */,
+				CB0EC49C290306DC004E5A63 /* libutil.tbd */,
+				CB0EC49A290306CB004E5A63 /* libxo.tbd */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -3606,6 +3719,23 @@
 				C686857B154725700025D623 /* systime.1 */,
 			);
 			path = systime;
+			sourceTree = "<group>";
+		};
+		CB1205092A4DE9C7008069F2 /* stdbuf */ = {
+			isa = PBXGroup;
+			children = (
+				CB12050F2A4DEA28008069F2 /* stdbuf.1 */,
+				CB12050E2A4DEA28008069F2 /* stdbuf.c */,
+			);
+			path = stdbuf;
+			sourceTree = "<group>";
+		};
+		CB1747FE2DEF91BC0078A5F7 /* Recovered References */ = {
+			isa = PBXGroup;
+			children = (
+				CB4251CE297AC85900373DFD /* libsbuf.tbd */,
+			);
+			name = "Recovered References";
 			sourceTree = "<group>";
 		};
 		CB5CFC172977E8AB0098ACFB /* tests */ = {
@@ -3630,6 +3760,14 @@
 				CBB338912981A53C002C6735 /* path_helper_test.sh */,
 			);
 			name = tests;
+			sourceTree = "<group>";
+		};
+		CBCDE6D12CB4880A00AD91BD /* tests */ = {
+			isa = PBXGroup;
+			children = (
+				CB76E9212CB48AFA00266D3F /* env_test.sh */,
+			);
+			path = tests;
 			sourceTree = "<group>";
 		};
 		CE799E5F24AD3B1B00E73238 /* tests */ = {
@@ -3717,6 +3855,7 @@
 				FD6060B31B7C0388004BCA6A /* sh */,
 				FCBA13E614A141A300AA698B /* shlock */,
 				FCBA13EA14A141A300AA698B /* sleep */,
+				CB1205092A4DE9C7008069F2 /* stdbuf */,
 				FCBA13EE14A141A300AA698B /* su */,
 				C6868578154725700025D623 /* systime */,
 				FCBA13F314A141A300AA698B /* tee */,
@@ -3734,6 +3873,7 @@
 				FCBA142B14A141A300AA698B /* yes */,
 				FC80BF6114A05A2F00C6F7F5 /* Products */,
 				A7892F06293DE8E700BC28EB /* Frameworks */,
+				CB1747FE2DEF91BC0078A5F7 /* Recovered References */,
 			);
 			sourceTree = "<group>";
 		};
@@ -3794,6 +3934,7 @@
 				90FB066B271F8F57005007F5 /* lockf */,
 				2A96BED12997243200F1705B /* su_test_setauid */,
 				2A96BEBA299625C900F1705B /* killall_test_prog */,
+				CB1205082A4DE9C7008069F2 /* stdbuf */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -3871,6 +4012,7 @@
 		FCBA136114A141A300AA698B /* env */ = {
 			isa = PBXGroup;
 			children = (
+				CBCDE6D12CB4880A00AD91BD /* tests */,
 				FCBA136214A141A300AA698B /* env.1 */,
 				FCBA136314A141A300AA698B /* env.c */,
 				FD88EB01198C5257006B7EFD /* envopts.c */,
@@ -4434,22 +4576,6 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		2A96BEC42997243200F1705B /* su_test_setauid */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 2A96BECF2997243200F1705B /* Build configuration list for PBXNativeTarget "su_test_setauid" */;
-			buildPhases = (
-				2A96BEC52997243200F1705B /* Sources */,
-				2A96BEC82997243200F1705B /* Frameworks */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = su_test_setauid;
-			productName = shell_cmds;
-			productReference = 2A96BED12997243200F1705B /* su_test_setauid */;
-			productType = "com.apple.product-type.tool";
-		};
 		2A96BEB1299625C900F1705B /* killall_test_prog */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 2A96BEB8299625C900F1705B /* Build configuration list for PBXNativeTarget "killall_test_prog" */;
@@ -4464,6 +4590,22 @@
 			name = killall_test_prog;
 			productName = shell_cmds;
 			productReference = 2A96BEBA299625C900F1705B /* killall_test_prog */;
+			productType = "com.apple.product-type.tool";
+		};
+		2A96BEC42997243200F1705B /* su_test_setauid */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2A96BECF2997243200F1705B /* Build configuration list for PBXNativeTarget "su_test_setauid" */;
+			buildPhases = (
+				2A96BEC52997243200F1705B /* Sources */,
+				2A96BEC82997243200F1705B /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = su_test_setauid;
+			productName = shell_cmds;
+			productReference = 2A96BED12997243200F1705B /* su_test_setauid */;
 			productType = "com.apple.product-type.tool";
 		};
 		2AC6B582269FF5B1006AA0B7 /* realpath */ = {
@@ -4490,6 +4632,7 @@
 				90FB0667271F8F57005007F5 /* Sources */,
 				90FB0668271F8F57005007F5 /* Frameworks */,
 				90FB0669271F8F57005007F5 /* CopyFiles */,
+				2A9E2A212B13074700F5F14D /* Copy Test Files */,
 			);
 			buildRules = (
 			);
@@ -4515,6 +4658,22 @@
 			name = systime;
 			productName = systime;
 			productReference = C6868576154725700025D623 /* systime */;
+			productType = "com.apple.product-type.tool";
+		};
+		CB1205072A4DE9C7008069F2 /* stdbuf */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CB12050C2A4DE9C7008069F2 /* Build configuration list for PBXNativeTarget "stdbuf" */;
+			buildPhases = (
+				CB1205042A4DE9C7008069F2 /* Sources */,
+				CB1205062A4DE9C7008069F2 /* CopyFiles */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = stdbuf;
+			productName = stdbuf;
+			productReference = CB1205082A4DE9C7008069F2 /* stdbuf */;
 			productType = "com.apple.product-type.tool";
 		};
 		FC5D637F14B9819E00123E48 /* what */ = {
@@ -4666,6 +4825,7 @@
 				FCBA14D814A1434A00AA698B /* Sources */,
 				FCBA14D914A1434A00AA698B /* Frameworks */,
 				FCBA14DA14A1434A00AA698B /* CopyFiles */,
+				CBCDE6D32CB4882D00AD91BD /* Copy Test Files */,
 			);
 			buildRules = (
 			);
@@ -5393,6 +5553,9 @@
 						CreatedOnToolsVersion = 13.0;
 						ProvisioningStyle = Automatic;
 					};
+					CB1205072A4DE9C7008069F2 = {
+						ProvisioningStyle = Automatic;
+					};
 					FD6060B11B7C0388004BCA6A = {
 						CreatedOnToolsVersion = 7.0;
 					};
@@ -5436,6 +5599,7 @@
 				FCBA155E14A1456E00AA698B /* locate */,
 				FCE30EC214B5368A00CC0294 /* locate.bigram */,
 				FCE30ED614B536C900CC0294 /* locate.code */,
+				90FB066A271F8F57005007F5 /* lockf */,
 				FCBA156614A1457100AA698B /* logname */,
 				FCBA157614A1457B00AA698B /* mktemp */,
 				FCBA157E14A1457F00AA698B /* nice */,
@@ -5450,6 +5614,7 @@
 				FD6060B11B7C0388004BCA6A /* sh */,
 				FCBA15C614A145A200AA698B /* shlock */,
 				FCBA15CE14A145A500AA698B /* sleep */,
+				CB1205072A4DE9C7008069F2 /* stdbuf */,
 				FCBA15D614A145A700AA698B /* su */,
 				2A96BEC42997243200F1705B /* su_test_setauid */,
 				C6868575154725700025D623 /* systime */,
@@ -5467,7 +5632,6 @@
 				FCBA162E14A145C700AA698B /* xargs */,
 				FCBA163614A145CA00AA698B /* yes */,
 				2AC6B582269FF5B1006AA0B7 /* realpath */,
-				90FB066A271F8F57005007F5 /* lockf */,
 			);
 		};
 /* End PBXProject section */
@@ -5676,7 +5840,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "cd ${BUILT_PRODUCTS_DIR} && sh ${SRCROOT}/sh/mktokens";
+			shellScript = "cd ${BUILT_PRODUCTS_DIR} && sh ${SRCROOT}/sh/mktokens\n";
 		};
 		FD6061321B7D32AD004BCA6A /* sh.1 */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -5696,19 +5860,19 @@
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		2A96BEC52997243200F1705B /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				2A96BED22997245A00F1705B /* su_test_setauid.c in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		2A96BEB2299625C900F1705B /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				2A96BEB4299625C900F1705B /* killall_test_prog.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2A96BEC52997243200F1705B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2A96BED22997245A00F1705B /* su_test_setauid.c in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -5733,6 +5897,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				C686857A154725700025D623 /* systime.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CB1205042A4DE9C7008069F2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CB1205102A4DEA29008069F2 /* stdbuf.c in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -6184,15 +6356,30 @@
 			target = 2AC6B582269FF5B1006AA0B7 /* realpath */;
 			targetProxy = 2A5A3E4D26AF20060093281E /* PBXContainerItemProxy */;
 		};
+		2A96BEBC299625FB00F1705B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2A96BEB1299625C900F1705B /* killall_test_prog */;
+			targetProxy = 2A96BEBB299625FB00F1705B /* PBXContainerItemProxy */;
+		};
 		2A96BED4299724AD00F1705B /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 2A96BEC42997243200F1705B /* su_test_setauid */;
 			targetProxy = 2A96BED3299724AD00F1705B /* PBXContainerItemProxy */;
 		};
-		2A96BEBC299625FB00F1705B /* PBXTargetDependency */ = {
+		2AEC87FC2B0D9A4100D6C838 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 2A96BEB1299625C900F1705B /* killall_test_prog */;
-			targetProxy = 2A96BEBB299625FB00F1705B /* PBXContainerItemProxy */;
+			target = 90FB066A271F8F57005007F5 /* lockf */;
+			targetProxy = 2AEC87FB2B0D9A4100D6C838 /* PBXContainerItemProxy */;
+		};
+		2AEC87FE2B0D9A5400D6C838 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 90FB066A271F8F57005007F5 /* lockf */;
+			targetProxy = 2AEC87FD2B0D9A5400D6C838 /* PBXContainerItemProxy */;
+		};
+		2AEC88002B0D9A5F00D6C838 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 90FB066A271F8F57005007F5 /* lockf */;
+			targetProxy = 2AEC87FF2B0D9A5F00D6C838 /* PBXContainerItemProxy */;
 		};
 		C6868581154725990025D623 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -6203,6 +6390,21 @@
 			isa = PBXTargetDependency;
 			target = C6868575154725700025D623 /* systime */;
 			targetProxy = C6868582154725A30025D623 /* PBXContainerItemProxy */;
+		};
+		CB1748002DEF91E10078A5F7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CB1205072A4DE9C7008069F2 /* stdbuf */;
+			targetProxy = CB1747FF2DEF91E10078A5F7 /* PBXContainerItemProxy */;
+		};
+		CB1748022DEF91F00078A5F7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CB1205072A4DE9C7008069F2 /* stdbuf */;
+			targetProxy = CB1748012DEF91F00078A5F7 /* PBXContainerItemProxy */;
+		};
+		CB1748042DEF92140078A5F7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CB1205072A4DE9C7008069F2 /* stdbuf */;
+			targetProxy = CB1748032DEF92140078A5F7 /* PBXContainerItemProxy */;
 		};
 		D073ACDF29009B70002A6563 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -6912,6 +7114,17 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		2A96BEB9299625C900F1705B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_IDENTITY = "-";
+				DEAD_CODE_STRIPPING = YES;
+				INSTALL_PATH = /AppleInternal/Tests/shell_cmds/killall;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
 		2A96BED02997243200F1705B /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -6920,17 +7133,6 @@
 				CODE_SIGN_IDENTITY = "-";
 				DEAD_CODE_STRIPPING = YES;
 				INSTALL_PATH = /AppleInternal/Tests/shell_cmds/su;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-			};
-			name = Release;
-		};
-		2A96BEB9299625C900F1705B /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CODE_SIGN_IDENTITY = "-";
-				DEAD_CODE_STRIPPING = YES;
-				INSTALL_PATH = /AppleInternal/Tests/shell_cmds/killall;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;
@@ -6985,6 +7187,30 @@
 				DEAD_CODE_STRIPPING = YES;
 				INSTALL_PATH = /usr/local/bin;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		CB12050D2A4DE9C7008069F2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				INSTALL_PATH = /usr/local/bin;
+				"INSTALL_PATH[sdk=macosx*]" = /usr/bin;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
 			};
 			name = Release;
 		};
@@ -7594,18 +7820,18 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		2A96BECF2997243200F1705B /* Build configuration list for PBXNativeTarget "su_test_setauid" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				2A96BED02997243200F1705B /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		2A96BEB8299625C900F1705B /* Build configuration list for PBXNativeTarget "killall_test_prog" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				2A96BEB9299625C900F1705B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		2A96BECF2997243200F1705B /* Build configuration list for PBXNativeTarget "su_test_setauid" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2A96BED02997243200F1705B /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -7630,6 +7856,14 @@
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				C686857D154725700025D623 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CB12050C2A4DE9C7008069F2 /* Build configuration list for PBXNativeTarget "stdbuf" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CB12050D2A4DE9C7008069F2 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
